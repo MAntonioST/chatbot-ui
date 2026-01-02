@@ -1,7 +1,6 @@
-cd ~/Developer/project-angular/chatbot-ui
-
-cat > README.md << 'EOF'
 # 🎨 Chatbot TechCorp - Frontend
+
+⭐Parte do projeto Chatbot Empresarial https://github.com/MAntonioST/chatbot-empresarial
 
 <div align="center">
 
@@ -57,6 +56,6 @@ Interface web moderna e responsiva para chatbot empresarial com renderização d
 ### Passo a Passo
 
 1. **Clone o repositório**
-```bash
+```
 git clone https://github.com/MAntonioST/chatbot-ui.git
 cd chatbot-ui
