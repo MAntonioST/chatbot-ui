@@ -8,7 +8,6 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 })
 export class MarkdownPipe implements PipeTransform {
   constructor(private sanitizer: DomSanitizer) {
-    // Configurar marked
     marked.setOptions({
       breaks: true,
       gfm: true
@@ -19,11 +18,12 @@ export class MarkdownPipe implements PipeTransform {
     if (!value) return '';
     
     try {
-      const html = marked.parse(value);
-      return this.sanitizer.bypassSecurityTrustHtml(html as string);
+      // marked.parse retorna string no modo síncrono
+      const html = marked.parse(value, { async: false }) as string;
+      return this.sanitizer.bypassSecurityTrustHtml(html);
     } catch (error) {
       console.error('Erro ao processar markdown:', error);
-      return value;
+      return this.sanitizer.bypassSecurityTrustHtml(value);
     }
   }
 }

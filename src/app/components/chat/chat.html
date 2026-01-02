@@ -1,0 +1,116 @@
+<div class="chat-container">
+  <!-- Header -->
+  <header class="chat-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>🤖 Chatbot TechCorp</h1>
+        <span class="session-id">Sessão: {{ sessionId.substring(0, 15) }}...</span>
+      </div>
+      <button class="clear-btn" (click)="clearHistory()" title="Limpar histórico">
+        🗑️ Limpar
+      </button>
+    </div>
+  </header>
+
+  <!-- Messages Container -->
+  <div class="messages-container" #messagesContainer>
+    <div class="messages-wrapper">
+      <!-- Welcome Message -->
+      <div class="welcome-message" *ngIf="messages.length === 0 && !loading">
+        <div class="welcome-icon">👋</div>
+        <h2>Bem-vindo ao Chatbot TechCorp!</h2>
+        <p>Como posso ajudá-lo hoje?</p>
+        <div class="suggestions">
+          <button class="suggestion" (click)="newMessage = 'O que é Spring Boot?'; sendMessage()">
+            O que é Spring Boot?
+          </button>
+          <button class="suggestion" (click)="newMessage = 'Explique microserviços'; sendMessage()">
+            Explique microserviços
+          </button>
+          <button class="suggestion" (click)="newMessage = 'O que é Docker?'; sendMessage()">
+            O que é Docker?
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div *ngFor="let message of messages" 
+           class="message" 
+           [class.user-message]="message.role === 'user'"
+           [class.assistant-message]="message.role === 'assistant'">
+        
+        <div class="message-avatar">
+          <span *ngIf="message.role === 'user'">👤</span>
+          <span *ngIf="message.role === 'assistant'">🤖</span>
+        </div>
+
+        <div class="message-content">
+          <div class="message-header">
+            <span class="message-role">
+              {{ message.role === 'user' ? 'Você' : 'Assistente' }}
+            </span>
+            <span class="message-time">{{ formatTime(message.timestamp) }}</span>
+          </div>
+          
+          <div class="message-text" 
+               *ngIf="message.role === 'user'">
+            {{ message.content }}
+          </div>
+
+          <div class="message-text markdown-content" 
+               *ngIf="message.role === 'assistant'"
+               [innerHTML]="message.content | markdown">
+          </div>
+
+          <div class="message-footer" *ngIf="message.tokensUsed">
+            <span class="tokens">🎯 {{ message.tokensUsed }} tokens</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div class="message assistant-message" *ngIf="loading">
+        <div class="message-avatar">
+          <span>🤖</span>
+        </div>
+        <div class="message-content">
+          <div class="message-header">
+            <span class="message-role">Assistente</span>
+          </div>
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-container">
+    <div class="input-wrapper">
+      <textarea
+        [(ngModel)]="newMessage"
+        (keypress)="onKeyPress($event)"
+        placeholder="Digite sua mensagem... (Enter para enviar, Shift+Enter para nova linha)"
+        [disabled]="loading"
+        rows="1"
+        class="message-input"
+      ></textarea>
+      
+      <button 
+        class="send-btn" 
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim() || loading"
+        title="Enviar mensagem">
+        <span *ngIf="!loading">📤</span>
+        <span *ngIf="loading" class="spinner">⏳</span>
+      </button>
+    </div>
+    
+    <div class="input-hint">
+      <span>💡 Dica: Use Shift+Enter para quebrar linha</span>
+    </div>
+  </div>
+</div>
