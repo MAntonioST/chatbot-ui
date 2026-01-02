@@ -1,59 +1,62 @@
-# ChatbotUi
+cd ~/Developer/project-angular/chatbot-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+cat > README.md << 'EOF'
+# 🎨 Chatbot TechCorp - Frontend
 
-## Development server
+<div align="center">
 
-To start a local development server, run:
+![Angular](https://img.shields.io/badge/Angular-21-red?style=for-the-badge&logo=angular)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=for-the-badge&logo=typescript)
+![SCSS](https://img.shields.io/badge/SCSS-Styling-pink?style=for-the-badge&logo=sass)
 
+Interface web moderna e responsiva para chatbot empresarial com renderização de markdown e syntax highlighting.
+
+[Funcionalidades](#-funcionalidades) • [Tecnologias](#-tecnologias) • [Instalação](#-instalação) • [Uso](#-uso) • [Arquitetura](#-arquitetura)
+
+</div>
+
+---
+
+## ✨ Funcionalidades
+
+- 💬 **Chat em Tempo Real** - Interface fluida estilo ChatGPT
+- 📝 **Markdown Rendering** - Suporte completo a markdown
+- 🎨 **Syntax Highlighting** - Código colorido com PrismJS
+- 📚 **Histórico Persistente** - Conversas salvas e recuperáveis
+- 🔄 **Sessões Independentes** - Múltiplos usuários simultâneos
+- ⏳ **Loading Indicator** - Feedback visual durante processamento
+- 📱 **Design Responsivo** - Funciona em mobile e desktop
+- 🎯 **Sugestões Inteligentes** - Botões de perguntas rápidas
+- 🗑️ **Limpar Histórico** - Reiniciar conversa facilmente
+- ⚡ **Scroll Automático** - Sempre mostra última mensagem
+
+---
+
+## 🚀 Tecnologias
+
+### Core
+- **Angular 21** - Framework frontend
+- **TypeScript 5.7** - Linguagem tipada
+- **RxJS** - Programação reativa
+- **SCSS** - Estilização avançada
+
+### Bibliotecas
+- **Marked 17.0** - Parser de markdown
+- **PrismJS 1.29** - Syntax highlighting
+- **Standalone Components** - Arquitetura moderna
+
+---
+
+## 📦 Instalação
+
+### Pré-requisitos
+- Node.js 20+
+- npm 10+
+- Angular CLI 21
+
+### Passo a Passo
+
+1. **Clone o repositório**
 ```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+git clone https://github.com/MAntonioST/chatbot-ui.git
+cd chatbot-ui
